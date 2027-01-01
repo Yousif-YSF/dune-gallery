@@ -1,0 +1,53 @@
+Dune Gallery • Huawei Lite Wearable JS source
+=============================================
+
+You can use the five pictures without building an app. Find p1.jpg through
+p5.jpg in entry/src/main/js/default/common and use Huawei Health's built-in
+Gallery watch face. A clock will be visible. Tap for the next photo.
+The browser editor's "Save 5 photos" gives you the same five regular images.
+
+For an independent app, this folder contains the application source to add to
+a fresh DevEco Studio Lite Wearable JS (FA model) project. An installable HAP requires a separate build.
+Use a simulator if available. Stop if an account asks for ID or age verification.
+
+1. Choose the Huawei Lite Wearable JS template with a default JS module,
+   a config.json and an entry page at pages/index/index. Give it a unique
+   bundle ID and the visible launcher name Dune Gallery. Keep its generated
+   build system, launcher icon, device type, signing settings and manifest.
+   Avoid the separate ArkTS Wearable template.
+2. In that NEW project only, replace the starter entry/src/main/js/default
+   folder with this export's default folder. The page route must match.
+   There are no package dependencies, network permissions or phone services.
+3. Run with Huawei Lite Wearable Simulator, choosing a portrait 408 by 480
+   display when available. Test all 5 images and test the first/last wrap.
+   Swipe left or up to advance, right or down to go back. Use the watch
+   button to exit. A tap switches between regular and 2x pre-rendered views
+   when z1.jpg to z5.jpg are included. In the smaller set a tap advances.
+4. To change photos, re-export and replace the entire default folder in the
+   dedicated sample project, then rebuild. Do not merge older detail files.
+   Images are accessible inside the source archive and compiled package.
+   Use non-sensitive images.
+
+Requirements for a future physical test
+------------------------------------------
+Huawei documents a manually signed debug HAP with a registered device,
+debug certificate and profile. Its Lite Wearable route uses a compatible
+Huawei phone, Huawei Health and DevEco Assistant. Firmware, region, SDK
+availability and account eligibility can differ. Hardware installation is
+unconfirmed. Do not supply ID or age information for this project.
+The simulator and HTML editor are separate from an installation on the watch.
+
+If images fail to load, verify that the Lite Wearable build processed the
+JPG assets in common and check the simulator build logs. Some SDKs convert
+each 408 x 480 source into a bitmap (up to about 765 KiB at 4 bytes per
+pixel). Try disabling detail views if the device's package limit is small.
+JPEG quality changes the source size. Compiled sizes may stay the same.
+There is no runtime pinch scaling. The editor precomputes each detail image.
+The browser's optional preview clock is never embedded in the JPEGs.
+
+Official references
+https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-run-simulator/
+https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V2/run_fitnesswatch-0000001054134240-V2/
+https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V3/lite-wearable-exiting-0000001053269546-V3/
+https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V13/js-lite-components-basic-image-V13/
+https://consumer.huawei.com/uk/support/content/en-gb16016526/

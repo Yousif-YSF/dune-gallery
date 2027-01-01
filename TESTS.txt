@@ -1,0 +1,21 @@
+Dune Gallery | 21 December 2026
+Node 24.24.0 • @napi-rs/canvas 0.1.100 • JSZip 3.10.1
+JavaScript tests used a simulated document and actual canvas image codecs.
+The archive reader independently checked all ZIP entries and checksums.
+
+PASS – reopened offline viewer, 10 images, zoom and wrap
+PASS – 5 sample JPEGs, individual download, both watch exports, CRC and dimensions
+PASS – both watch scripts, wrap in four directions, tap and zoom reset
+PASS – pointer swipe, wrap, 2×, viewer, position, rotate, reset, quality, clock, reorder
+PASS – sample JPEG, PNG and WebP import, wrap, type/count/size validation, no partial commit on invalid file
+
+The exported JPEGs were also checked with ImageMagick. All ten embedded
+resources are 408 by 480, with five normal and five detail views.
+The HTML has one inline script and no external asset links.
+
+Coverage limits
+The isolated browser could not connect to the workspace preview. Screen
+layout, operating system downloads and the native share sheet remain unverified.
+The Huawei SDK, simulator, signing materials and physical phone/watch were
+unavailable. No native build, device compatibility test, installation or
+transfer was performed. No external accounts were accessed.

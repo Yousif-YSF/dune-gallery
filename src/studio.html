@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Dune Gallery • Fit 3</title>
+<style>
+:root{--paper:#f7f6f1;--ink:#24241f;--gray:#696861;--line:#deddd5;--accent:#bd461c;--orange:#e55c29;--chalk:#fff;--soft:#efeee8;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+button,select,input{font:inherit;color:inherit}
+button,select{border:1px solid var(--line);background:var(--chalk);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600;display:inline-flex;gap:8px;align-items:center;justify-content:center;font-size:14px;line-height:1.35}
+button{transition:background .15s,box-shadow .15s,transform .15s}
+button:not(:disabled):hover{background:#f0efe8}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.5;cursor:progress}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #2879bc;outline-offset:3px}
+svg{height:19px;width:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,p{margin:0}
+header,main,footer{width:min(1100px,94%);margin:auto}
+header,footer,.row,.brand,.privacy,.tools,.byline{display:flex;align-items:center;gap:10px}
+header,footer,.row{justify-content:space-between}
+header{padding:21px 2px}
+.brand{font-weight:750;font-size:22px;letter-spacing:-.8px}
+.brand svg{height:37px;width:37px;stroke:none}
+.privacy{font-size:13px;gap:6px;color:#526553;font-weight:550;margin-right:12px}
+.privacy svg{width:16px;height:16px}
+.flat{background:transparent;border:0;font-size:13px}
+main{display:grid;grid-template-columns:.92fr 1.08fr;background:var(--chalk);overflow:hidden;border-radius:28px;box-shadow:0 10px 40px #5148320a,0 0 0 1px #44402c0a}
+.left{display:flex;flex-direction:column;gap:16px;padding:29px 24px 20px;background:#eae8de;position:relative;isolation:isolate;align-items:center}
+.stage{display:flex;flex:1;align-items:center;justify-content:center;position:relative;width:100%;min-height:411px}
+.stage:before{pointer-events:none;content:"";position:absolute;inset:0 -24px;z-index:-2;background:radial-gradient(ellipse at 52% 54%,#c9c4b6 1%,transparent 65%)}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.75px;font-weight:750;color:var(--gray)}
+.watch{box-sizing:content-box;width:clamp(206px,20.5vw,260px);background:linear-gradient(121deg,#908a7f 0%,#fdfbf3 8%,#9e9b90 17%,#eeede6 49%,#716f68 66%,#eeece5 81%,#9e968b);border-radius:25% / 22%;padding:4px;box-shadow:0 3px 2px #393629aa,0 27px 32px -10px #302e2344,-6px 4px 10px #25211829;position:relative}
+.band{position:absolute;z-index:-1;width:70%;height:142%;left:15%;top:-21%;border-radius:14% / 14%;background:linear-gradient(90deg,#1e1e1c,#41423f 7%,transparent 13%,#393935 88%,#242522 97%,#0e0e0d),repeating-linear-gradient(90deg,#393935 0,#393935 2px,#30312e 2px,#454542 4px);box-shadow:0 5px 9px #211e1926}
+.crown{position:absolute;right:-10px;top:24%;width:11px;height:14%;border-radius:0 6px 6px 0;background:repeating-linear-gradient(0deg,#99958c,#dfdcd2 1.6px,#7b7a73 2.5px);box-shadow:1px 1px 2px #6d685b;z-index:-1}
+.crown:after{content:"";position:absolute;width:6px;height:114%;top:268%;border-radius:0 5px 5px 0;background:linear-gradient(#8e8980,#d5d1c6,#797670)}
+.glass{background:#0a0a09;padding:5%;border-radius:24% / 21%;box-shadow:inset 0 1px 3px 1px #898783}
+#screen{width:100%;aspect-ratio:408/480;border-radius:21% / 18%;border:none;display:block;padding:0;position:relative;overflow:hidden;background:black;touch-action:pan-y;cursor:zoom-in}
+#screen.large{cursor:zoom-out}
+#screen img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}
+#clock{position:absolute;top:6%;left:0;width:100%;color:white;text-shadow:0 1px 7px #1716158c;font-size:clamp(28px,3.2vw,44px);font-weight:700;letter-spacing:-.05em;line-height:1.2}
+.round{position:absolute;top:50%;margin-top:-21px;border-radius:50%;padding:11px;background:#ffffffc4;border-color:#ffffff66}
+#prev{left:2%}#next{right:2%}
+.points{display:flex;align-items:center;justify-content:center;gap:6px}
+.points span{width:6px;height:6px;border-radius:4px;background:#b9b6ab}
+.points .selected{width:18px;background:var(--accent)}
+.caption{text-align:center;font-size:13px;color:#57564e}
+#sim{display:flex;align-items:center;font-size:13px;gap:7px;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0}
+.byline{justify-content:space-between;width:100%}
+#expand{padding:6px 12px;font-size:13px;background:#ffffff85}
+body.viewer{overflow:hidden}
+.viewer .stage{position:fixed;inset:0;z-index:10;min-height:0;background:#10100f}
+.viewer .left{isolation:auto}
+.viewer .watch{width:min(79vw,70vh);background:none;padding:0;border-radius:0;box-shadow:none}
+.viewer .glass,.viewer #screen{padding:0;border-radius:0;box-shadow:none}
+.viewer .band,.viewer .crown{display:none}
+#closeViewer{display:none}
+.viewer #closeViewer{display:flex;position:absolute;top:16px;right:18px}
+.viewer #clock{font-size:clamp(30px,11vw,80px)}
+.left{min-width:0}.right{padding:33px 36px;min-width:0}
+h1{font-size:clamp(24px,2.3vw,30px);line-height:1.18;letter-spacing:-1.05px;font-weight:695}
+h2{font-size:16px;letter-spacing:-.25px}
+.sub{font-size:13px;color:var(--gray);margin-top:6px}
+.albumHead{display:flex;justify-content:space-between;align-items:center;gap:9px}
+#pick{background:var(--ink);border-color:var(--ink);color:white;white-space:nowrap}
+#pick:hover{background:#43443e}
+#slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:21px 0 13px}
+.thumb{width:100%;min-width:0;background:black;aspect-ratio:408/480;border-radius:13px;overflow:hidden;border:none;position:relative;padding:0}
+.thumb span{position:absolute;color:white;bottom:5px;left:7px;font-size:11px;text-shadow:0 1px 5px #000;font-weight:650;font-variant-numeric:tabular-nums}
+.thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#0007)}
+.thumb span{z-index:1}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb[aria-pressed=true]{box-shadow:0 0 0 3px white,0 0 0 5px var(--orange)}
+.thumb:hover{transform:translateY(-2px)}
+#filename{font-weight:590;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.small{font-size:12px;color:var(--gray);flex:none;font-variant-numeric:tabular-nums}
+section{border-top:1px solid var(--line);margin-top:21px;padding-top:18px}
+#swap,#reset{padding:4px 7px}
+.segment{display:flex;background:var(--soft);border-radius:11px;padding:3px;flex:1}
+.segment button{padding:6px 13px;flex:1;border:none;border-radius:9px;background:transparent;color:#67665e}
+.segment [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 3px #1919101c}
+.edit{margin:12px 0 4px;display:flex;gap:8px}
+.edit>button{padding:8px 12px}
+input[type=range]{min-width:0;flex:1;margin:0;accent-color:var(--accent);cursor:pointer;height:30px}
+.controls label{font-size:13px;font-weight:550;min-width:106px}
+.controls{display:flex;align-items:center;gap:8px;padding-top:6px}
+output{font-size:13px;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.export{display:flex;gap:9px;margin:15px 0 10px}
+.primary{background:var(--accent);border:1px solid var(--accent);color:white;flex:1}
+.primary:hover:not(:disabled){background:#a43b18}
+.export button{padding:13px 10px}
+[hidden]{display:none!important}
+#hint{min-height:18px}
+details{padding-top:4px;color:var(--gray);font-size:13px}
+summary{cursor:pointer;font-weight:570;color:#47463f;padding:5px 0}
+details label{display:flex;align-items:center;gap:7px;margin:9px 0}
+footer{font-size:12px;color:var(--gray);padding:14px 4px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);max-width:94%;min-width:min(355px,86%);background:#24241fee;border-radius:18px;box-shadow:0 9px 30px #0002;text-align:center;color:white;padding:13px 18px;font-size:14px;z-index:90}
+dialog{max-width:min(490px,92vw);border:none;border-radius:20px;padding:24px;color:var(--ink);box-shadow:0 25px 100px #0002}
+dialog::backdrop{background:#1e1c1a88}
+dialog h2{font-size:21px}
+dialog p{font-size:14px;line-height:1.6;margin-top:14px}
+dialog button{padding:8px}
+.dragging main{outline:3px dashed var(--accent);outline-offset:3px}
+@media(min-width:950px) and (min-height:910px){header{padding:45px 0}.right{padding:42px}section{margin-top:28px;padding-top:24px}}
+@media(max-width:950px){.right{padding:26px 20px}.left{padding:22px 14px}main{grid-template-columns:40fr 60fr}.round{padding:7px}#prev{left:0}#next{right:0}.watch{width:185px}.stage{min-height:322px}.albumHead button{padding:9px 11px}}
+@media(max-width:760px){
+header,main,footer{width:min(96%,560px)}
+main{display:flex;flex-direction:column;border-radius:19px}
+header{padding:12px 5px}.brand{font-size:19px;gap:7px}.brand svg{width:31px;height:31px}
+.privacy{margin-right:0;font-size:12px}#help{font-size:0;gap:0;padding:9px}
+.left{gap:8px;padding:12px 18px 14px}.stage{min-height:258px}.watch{width:146px}.band{height:134%;top:-17%}
+#clock{font-size:25px}#prev{left:5%}#next{right:5%}.round{padding:10px}
+.viewer #prev{left:1%}.viewer #next{right:1%}.viewer .round{padding:6px}
+.right{padding:22px 17px}.caption{font-size:12px}#slots{gap:8px;margin-top:15px}
+.eyebrow{font-size:10px}.thumb{border-radius:10px}
+footer{display:block;text-align:center}footer p{margin-bottom:6px}
+#pick{font-size:13px}h1{font-size:22px}.tools{gap:5px}.controls{padding-top:10px}
+.export{flex-wrap:wrap}.export button{font-size:13px}.segment button{padding:6px 8px}
+}
+@media(max-width:390px){#rotate span,#pick svg,.privacy svg,.edit svg+span{display:none}.privacy{font-size:11px}h1{font-size:20px}.controls label{min-width:88px}.export button{padding:12px 8px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ca4b20"/><circle cx="27" cy="12" r="4.5" fill="#ffe89a"/><path d="M4 27Q13 12 21 20T37 22Q30 33 22 27T4 27Z" fill="#fff7ec"/><path d="M6 31 Q14 23 21 30 Q26 35 33 30 Q27 38 19 34T6 31" fill="#ffbc6e"/></svg>Dune Gallery</div>
+ <div class="tools"><span class="privacy"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Works offline</span>
+ <button id="help" aria-label="How to use"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/></svg>How to use</button></div>
+</header>
+<main>
+ <div class="left">
+  <div class="byline"><span class="eyebrow">Watch Fit 3 &nbsp;·&nbsp; Preview</span><button id="expand" aria-label="Open larger gallery"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg>View</button></div>
+  <div class="stage">
+   <div class="watch">
+    <div class="band"></div><div class="crown"></div>
+    <div class="glass"><button id="screen" aria-label="Toggle 2× photo zoom"><img alt="Selected photo" draggable="false" id="photo"><span id="clock" hidden>10:08</span></button></div>
+   </div>
+   <button id="prev" class="round" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+   <button id="next" class="round" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+   <button id="closeViewer">Close</button>
+  </div>
+  <div class="points" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="caption" id="gesture">Swipe to browse · Tap for 2×</div>
+  <label id="sim"><input id="clockToggle" type="checkbox"> Preview clock</label>
+ </div>
+ <div class="right">
+  <div class="albumHead">
+   <h1>Your five photos</h1>
+   <button id="pick"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add photos</button>
+   <input id="files" type="file" hidden multiple accept="image/jpeg,image/png,image/webp">
+  </div>
+  <p class="sub" id="hint">Choose up to five images. Replacements start at the selected slot.</p>
+  <div id="slots" role="group" aria-label="Album"></div>
+  <div class="row"><span id="filename"></span><span id="singleSize" class="small"></span></div>
+  <section>
+   <div class="row"><h2>Framing</h2><div class="tools"><button class="flat" id="swap">Move right →</button><button class="flat" id="reset">Reset</button></div></div>
+   <div class="edit">
+    <div class="segment" role="group" aria-label="Image fit">
+     <button id="fill" aria-pressed="true">Fill screen</button><button id="fit" aria-pressed="false">Fit entire photo</button>
+    </div>
+    <button id="rotate" aria-label="Rotate clockwise"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg><span>Rotate</span></button>
+   </div>
+   <div class="controls"><label for="focus" id="focusLabel">Position</label><input type="range" id="focus" min="0" max="100" value="50"><output for="focus" id="fValue">50%</output></div>
+   <div class="controls"><label for="quality">JPEG quality</label><input type="range" id="quality" min="40" max="96" value="86"><output for="quality" id="qValue">86%</output></div>
+  </section>
+  <section>
+   <div class="row"><h2>Save for Huawei Health</h2><span id="total" class="small"></span></div>
+   <p class="sub">408 × 480 JPEGs for the Gallery watch face. No clock baked in.</p>
+   <div class="export">
+    <button class="primary" id="all"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save 5 photos (.zip)</button>
+    <button id="one">Save current</button>
+    <button id="share" hidden>Share</button>
+   </div>
+   <button id="albumFile" class="flat" style="padding-left:0;color:var(--accent)">Save my offline gallery (.html)</button>
+   <details id="watchOptions">
+    <summary>Export watch app source</summary>
+    <p class="sub">For a DevEco Studio Lite Wearable JS project. Requires a separate build. This ZIP cannot be installed directly.</p>
+    <label><input type="checkbox" id="detail" checked> Add five 2× detail views for tap-to-zoom</label>
+    <button id="project">Save source ZIP</button>
+   </details>
+  </section>
+ </div>
+</main>
+<footer><p>Photos stay in this tab until you save or share. Reloading restores the samples.</p><span>Oman-inspired samples · AI-generated</span></footer>
+<dialog id="guide">
+ <div class="row"><h2>From phone to watch</h2><button id="dismiss">Close</button></div>
+ <p><b>1. Pick your photos.</b> Select a thumbnail, then choose Add photos or drop JPEG, PNG or WebP files here. Multiple photos replace consecutive slots and wrap to the first. Move right swaps neighboring pictures. Reset undoes the selected photo’s framing changes.</p>
+ <p><b>2. Save.</b> Unzip the five JPEGs into Pictures on your phone. You can also use Save current for individual files. Quality applies to all five. Save my offline gallery creates a standalone viewer with your current five pictures and 2× details. The simulated clock, rounded corners and watch frame are preview guides only.</p>
+ <p><b>3. Use Huawei Health.</b> Open your Fit 3 device page. Try My faces → Manage local watch faces → Gallery, or Watch faces → More → Mine → On watch → Gallery. Tap +, select the images, adjust the clock and set the face as default.</p>
+ <p><b>4. Tap to switch.</b> Turn off “Raise to display new image” for manual switching if available. The built-in face shows a clock. Swipe and 2× zoom are features of this browser viewer and the separate app source.</p>
+ <p>No photos are sent automatically. Keep personal exports private.</p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const watchFiles=/* WATCH_SOURCES */;
+const originals=/* SAMPLES */;
+const viewerTemplate=/* VIEWER */;
+/* STUDIO */
+</script>
+</body></html>

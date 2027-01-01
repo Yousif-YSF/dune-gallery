@@ -1,0 +1,14 @@
+
+node_modules/
+*.zip
+.DS_Store
+.env
+/private/
+/exports/
+
+node_modules/
+*.zip
+.DS_Store
+.env
+/private/
+/exports/

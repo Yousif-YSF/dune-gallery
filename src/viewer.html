@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Dune • My gallery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#141411;color:white;font:15px system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr auto;min-height:100vh;min-height:100svh;gap:12px;padding:16px}
+header,footer,main{display:flex;align-items:center;justify-content:center;gap:12px}
+header{justify-content:space-between;font-weight:650;font-size:18px}
+header,footer{max-width:760px;width:100%;margin:auto}
+#count{font-weight:400;font-size:14px;color:#e6e1d7}
+main{margin:auto;position:relative;width:min(100%,73vh);width:min(100%,72svh);aspect-ratio:408/480}
+button{background:#ffffff17;border:1px solid #ffffff22;color:white;border-radius:40px;min-width:46px;height:46px;font-size:23px;cursor:pointer}
+#zoom{font-size:14px;font-weight:600;padding:0 20px}
+button:focus-visible{outline:3px solid #f28944}
+#frame{padding:0;position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:14px;background:black;overflow:hidden;touch-action:pan-y}
+img{width:100%;height:100%;display:block;pointer-events:none}
+</style></head><body>
+<header>Dune Gallery <span id="count" aria-live="polite"></span></header>
+<main><button id="frame" aria-label="Toggle detail view"><img alt="Gallery photo" id="image" draggable="false"></button></main>
+<footer><button id="prev" aria-label="Previous photo">←</button><button id="zoom">2× detail</button><button id="next" aria-label="Next photo">→</button></footer>
+<script>
+'use strict';
+const album=/* PICTURES */;
+const el=id=>document.getElementById(id);
+let pos=0,detail=0,start=null,lastSwipe=-1000;
+function draw(){
+ el('image').src=album[pos][detail];
+ el('count').textContent=(pos+1)+' / '+album.length;
+ el('zoom').textContent=detail?'Fit photo':'2× detail';
+ el('frame').setAttribute('aria-pressed',String(!!detail));
+}
+function advance(n){pos=(pos+n+album.length)%album.length;detail=0;draw();}
+function toggle(){detail=1-detail;draw();}
+el('prev').onclick=()=>advance(-1);
+el('next').onclick=()=>advance(1);
+el('zoom').onclick=toggle;
+el('frame').onclick=e=>{if(e.detail===0||performance.now()-lastSwipe>320)toggle();};
+el('frame').onpointerdown=e=>{
+ if(e.isPrimary&&e.button===0){start=[e.clientX,e.clientY];el('frame').setPointerCapture(e.pointerId);}
+};
+el('frame').onpointercancel=()=>{start=null;};
+el('frame').onpointerup=e=>{
+ if(!start||!e.isPrimary)return;
+ const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;
+ if(Math.abs(dx)>25&&Math.abs(dx)>Math.abs(dy)){lastSwipe=performance.now();advance(dx<0?1:-1);}
+};
+window.onkeydown=e=>{
+ if(e.key==='ArrowRight')advance(1);
+ if(e.key==='ArrowLeft')advance(-1);
+ if(e.key==='z')toggle();
+};
+draw();
+</script></body></html>
